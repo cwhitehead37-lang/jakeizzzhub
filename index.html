@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jakeizzzhub 🎮</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050a12;
+      --panel: rgba(255,255,255,0.04);
+      --border: rgba(0,255,180,0.18);
+      --neon: #00ffb4;
+      --neon2: #00cfff;
+      --accent: #ff3cac;
+      --text: #e0f7ef;
+      --muted: #7ab8a8;
+      --glow: 0 0 18px #00ffb488, 0 0 40px #00ffb422;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,180,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,180,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridPan 20s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes gridPan {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(40px); }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(0,255,180,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 10px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--neon) 0%, var(--neon2) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px #00ffb466);
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .alert-banner {
+      margin: 28px 0 36px;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, rgba(0,255,180,0.08), rgba(0,207,255,0.06));
+      border: 1px solid var(--neon);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--glow);
+      animation: fadeDown 0.9s 0.2s ease both;
+    }
+
+    .alert-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .alert-text {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--neon);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .alert-text span {
+      color: var(--accent);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.92em;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      border-left: 3px solid var(--neon);
+      padding-left: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s, background 0.25s;
+      animation: fadeUp 0.6s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(0,255,180,0.04));
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1)  { animation-delay: 0.1s; }
+    .card:nth-child(2)  { animation-delay: 0.15s; }
+    .card:nth-child(3)  { animation-delay: 0.2s; }
+    .card:nth-child(4)  { animation-delay: 0.25s; }
+    .card:nth-child(5)  { animation-delay: 0.3s; }
+    .card:nth-child(6)  { animation-delay: 0.35s; }
+    .card:nth-child(7)  { animation-delay: 0.4s; }
+    .card:nth-child(8)  { animation-delay: 0.45s; }
+    .card:nth-child(9)  { animation-delay: 0.5s; }
+    .card:nth-child(10) { animation-delay: 0.55s; }
+    .card:nth-child(11) { animation-delay: 0.6s; }
+    .card:nth-child(12) { animation-delay: 0.65s; }
+
+    .card:hover {
+      border-color: var(--neon);
+      box-shadow: 0 0 20px rgba(0,255,180,0.2), 0 4px 24px rgba(0,0,0,0.4);
+      transform: translateY(-5px) scale(1.03);
+      background: rgba(0,255,180,0.06);
+    }
+
+    .card.youtube:hover  { border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.3); }
+    .card.twitter:hover  { border-color: #1da1f2; box-shadow: 0 0 20px rgba(29,161,242,0.3); }
+    .card.xbox:hover     { border-color: #107c10; box-shadow: 0 0 20px rgba(16,124,16,0.3); }
+    .card.ai:hover       { border-color: #a78bfa; box-shadow: 0 0 20px rgba(167,139,250,0.3); }
+
+    .card-icon { font-size: 2.4rem; line-height: 1; }
+    .card-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+
+    .subscribe-banner {
+      background: linear-gradient(135deg, rgba(255,60,172,0.1), rgba(0,255,180,0.08));
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 0 30px rgba(255,60,172,0.15);
+      animation: fadeUp 0.8s 0.7s ease both;
+      margin-bottom: 40px;
+    }
+
+    .sub-info { flex: 1; min-width: 180px; }
+    .sub-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sub-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--neon));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sub-desc { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: #ff0000;
+      color: #fff;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 0 20px rgba(255,0,0,0.4);
+      white-space: nowrap;
+    }
+
+    .sub-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px rgba(255,0,0,0.65);
+      background: #cc0000;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 20px;
+      color: #3a5a52;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="container">
+
+    <header>
+      <div class="logo">Jakeizzzhub</div>
+      <div class="tagline">Your personal geogebra gateway to the internet 🚀</div>
+    </header>
+
+    <div class="alert-banner">
+      <div class="alert-icon">🛡️</div>
+      <div class="alert-text">
+        <span>PRIVACY MODE ACTIVE</span> — Through this browser tab, you <strong>cannot be tracked</strong> via GoGuardian. Browse freely and enjoy the hub!
+      </div>
+    </div>
+
+    <div class="subscribe-banner">
+      <div class="sub-info">
+        <div class="sub-label">⭐ The Creator</div>
+        <div class="sub-name">@jakei</div>
+        <div class="sub-desc">Hit subscribe m8!</div>
+      </div>
+      <a class="sub-btn" href="https://m.youtube.com/@jakei" target="_blank">▶ Subscribe Now</a>
+    </div>
+
+    <div class="section-title">📱 Social & Entertainment</div>
+    <div class="grid">
+      <a class="card youtube" href="https://youtube.com" target="_blank">
+        <div class="card-icon">▶️</div>
+        <div class="card-name">YouTube</div>
+        <div class="card-desc">Videos, shorts & streams</div>
+      </a>
+      <a class="card twitter" href="https://twitter.com" target="_blank">
+        <div class="card-icon">🐦</div>
+        <div class="card-name">Twitter / X</div>
+        <div class="card-desc">Elon musk & memes</div>
+      </a>
+      <a class="card" href="https://twitch.tv" target="_blank">
+        <div class="card-icon">🟣</div>
+        <div class="card-name">Twitch</div>
+        <div class="card-desc">Live gaming streams</div>
+      </a>
+      <a class="card" href="https://discord.com/app" target="_blank">
+        <div class="card-icon">💬</div>
+        <div class="card-name">Discord</div>
+        <div class="card-desc">I hope nobody uses this</div>
+      </a>
+      <a class="card" href="https://reddit.com" target="_blank">
+        <div class="card-icon">🤖</div>
+        <div class="card-name">Reddit</div>
+        <div class="card-desc">Corny shi, news & more</div>
+      </a>
+    </div>
+
+    <div class="section-title">🤖 AI Tools</div>
+    <div class="grid">
+      <a class="card ai" href="https://claude.ai" target="_blank">
+        <div class="card-icon">✨</div>
+        <div class="card-name">Claude AI</div>
+        <div class="card-desc">Smart AI assistant</div>
+      </a>
+      <a class="card ai" href="https://chat.openai.com" target="_blank">
+        <div class="card-icon">🧠</div>
+        <div class="card-name">ChatGPT</div>
+        <div class="card-desc">OpenAI's chatbot</div>
+      </a>
+      <a class="card ai" href="https://gemini.google.com" target="_blank">
+        <div class="card-icon">💎</div>
+        <div class="card-name">Gemini</div>
+        <div class="card-desc">Google's AI model</div>
+      </a>
+    </div>
+
+    <div class="section-title">🎮 Gaming</div>
+    <div class="grid">
+      <a class="card xbox" href="https://www.xbox.com/en-US/play" target="_blank">
+        <div class="card-icon">🎮</div>
+        <div class="card-name">Xbox Cloud</div>
+        <div class="card-desc">Play Xbox games in browser</div>
+      </a>
+      <a class="card" href="https://now.gg" target="_blank">
+        <div class="card-icon">⚡</div>
+        <div class="card-name">now.gg</div>
+        <div class="card-desc">Cloud mobile gaming</div>
+      </a>
+      <a class="card" href="https://poki.com" target="_blank">
+        <div class="card-icon">🕹️</div>
+        <div class="card-name">Poki</div>
+        <div class="card-desc">100s of free browser games</div>
+      </a>
+      <a class="card" href="https://www.crazygames.com" target="_blank">
+        <div class="card-icon">🌀</div>
+        <div class="card-name">CrazyGames</div>
+        <div class="card-desc">Wild browser games</div>
+      </a>
+      <a class="card" href="https://www.miniclip.com" target="_blank">
+        <div class="card-icon">🎯</div>
+        <div class="card-name">Miniclip</div>
+        <div class="card-desc">Classic online games</div>
+      </a>
+      <a class="card" href="https://www.coolmathgames.com" target="_blank">
+        <div class="card-icon">🧮</div>
+        <div class="card-name">Cool Math Games</div>
+        <div class="card-desc">Logic & fun puzzles</div>
+      </a>
+      <a class="card" href="https://krunker.io" target="_blank">
+        <div class="card-icon">🔫</div>
+        <div class="card-name">Krunker.io</div>
+        <div class="card-desc">Fast FPS in your browser</div>
+      </a>
+      <a class="card" href="https://slither.io" target="_blank">
+        <div class="card-icon">🐍</div>
+        <div class="card-name">Slither.io</div>
+        <div class="card-desc">Eat & grow your snake</div>
+      </a>
+      <a class="card" href="https://agar.io" target="_blank">
+        <div class="card-icon">🟢</div>
+        <div class="card-name">Agar.io</div>
+        <div class="card-desc">Absorb cells, grow bigger</div>
+      </a>
+      <a class="card" href="https://www.roblox.com" target="_blank">
+        <div class="card-icon">🟥</div>
+        <div class="card-name">Roblox</div>
+        <div class="card-desc">Millions of user games</div>
+      </a>
+      <a class="card" href="https://www.chess.com" target="_blank">
+        <div class="card-icon">♟️</div>
+        <div class="card-name">Chess.com</div>
+        <div class="card-desc">Play chess online</div>
+      </a>
+      <a class="card" href="https://skribbl.io" target="_blank">
+        <div class="card-icon">🎨</div>
+        <div class="card-name">Skribbl.io</div>
+        <div class="card-desc">Draw & guess with friends</div>
+      </a>
+    </div>
+
+    <footer>Jakeizzzhub &bull; Built for Geogebra &bull; Happy cheating mud 🎮</footer>
+  </div>
+</body>
+</html>
